@@ -3,6 +3,7 @@ import { useWorkbench } from './state/useWorkbench';
 import { GrammarPanel } from './components/GrammarPanel';
 import { InputPanel } from './components/InputPanel';
 import { RunPanel } from './components/RunPanel';
+import { RepairPanel } from './components/RepairPanel';
 import { ForestSvg } from './components/ForestSvg';
 import { TreePanel } from './components/TreePanel';
 import { CoveragePanel } from './components/CoveragePanel';
@@ -63,6 +64,7 @@ export default function App() {
 
         <div className="column">
           <RunPanel wb={wb} />
+          <RepairPanel wb={wb} />
           <div className="panel">
             <h2>
               共享推导森林

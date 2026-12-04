@@ -227,3 +227,61 @@ table.grid tr.active-row td:first-child { color: var(--accent-2); }
   .layout { grid-template-columns: 1fr; }
   .forest-wrap { height: 460px; }
 }
+
+/* ---- 文法最小编辑修复面板 ---- */
+.repair-panel .repair-msg { color: var(--accent-2); background: rgba(126,224,195,.08); border: 1px solid #2f6b4c; border-radius: 8px; padding: 6px 8px; }
+.repair-candidates { display: flex; flex-direction: column; gap: 6px; }
+.repair-cand {
+  display: block; width: 100%; text-align: left; padding: 7px 10px;
+  background: #0d1322; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+}
+.repair-cand:hover { border-color: var(--accent); }
+.repair-cand.active { outline: 2px solid var(--accent-2); border-color: var(--accent-2); background: rgba(126,224,195,.07); }
+.repair-cand-out { font-size: 14px; color: var(--accent-2); word-break: break-all; margin-right: 8px; }
+
+.repair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.repair-pane {
+  background: #0d1322; border: 1px solid var(--line); border-radius: 8px; padding: 8px; min-width: 0;
+}
+.repair-pane h3 { font-size: 11.5px; margin: 0 0 6px; color: var(--accent); font-weight: 600; letter-spacing: .03em; }
+.repair-orig, .repair-output {
+  display: flex; flex-wrap: wrap; gap: 4px; max-height: 220px; overflow: auto;
+  padding: 6px; background: #0a0f1d; border-radius: 6px; min-height: 42px;
+}
+.repair-gap-group { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.scalar-chip.rep-insert { border-color: var(--accent-2); color: var(--accent-2); background: rgba(126,224,195,.14); }
+.scalar-chip.rep-replace { border-color: var(--warn); color: var(--warn); background: rgba(240,180,91,.12); }
+.scalar-chip.rep-delete { border-color: var(--danger); color: var(--danger); background: rgba(255,122,144,.1); text-decoration: line-through; }
+.scalar-chip.rep-keep { border-color: var(--line); }
+.scalar-chip.active { outline: 2px solid var(--warn); outline-offset: 1px; }
+.scalar-chip.rep-out-keep { border-color: #2f4d7a; color: var(--text); }
+.scalar-chip.rep-out-replace { border-color: #7a5e2f; color: var(--warn); background: rgba(240,180,91,.12); }
+.scalar-chip.rep-out-insert { border-color: #2f6b4c; color: var(--accent-2); background: rgba(126,224,195,.14); }
+.rep-legend { display: inline-block; margin-right: 10px; font-size: 10.5px; }
+.rep-legend.rep-insert { color: var(--accent-2); }
+.rep-legend.rep-replace { color: var(--warn); }
+.rep-legend.rep-delete { color: var(--danger); text-decoration: line-through; }
+.rep-legend.rep-keep { color: var(--muted); }
+
+.repair-script { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 11.5px; max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: #0a0f1d; }
+.rep-step { display: flex; gap: 8px; align-items: baseline; padding: 3px 8px; border-bottom: 1px solid rgba(43,56,86,.5); cursor: default; }
+.rep-step:last-child { border-bottom: none; }
+.rep-step.active { background: rgba(240,180,91,.14); }
+.rep-op-badge { min-width: 34px; text-align: center; border-radius: 4px; padding: 0 5px; font-size: 10px; border: 1px solid var(--line); color: var(--muted); flex: none; }
+.rep-step-insert .rep-op-badge { color: var(--accent-2); border-color: #2f6b4c; }
+.rep-step-delete .rep-op-badge { color: var(--danger); border-color: #7a3548; }
+.rep-step-replace .rep-op-badge { color: var(--warn); border-color: #7a5e2f; }
+
+.repair-verify { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.repair-tree { max-height: 260px; }
+.repair-tree .rep-tree-leaf { display: inline-flex; gap: 6px; align-items: baseline; padding: 1px 0; }
+.rep-leaf { font-family: var(--mono); font-size: 13px; padding: 0 4px; border-radius: 4px; }
+.rep-origin-keep { color: var(--text); background: rgba(106,167,255,.12); }
+.rep-origin-insert { color: var(--accent-2); background: rgba(126,224,195,.14); }
+.rep-origin-replace { color: var(--warn); background: rgba(240,180,91,.14); }
+.repair-archive-row button { padding: 3px 10px; font-size: 11.5px; }
+.repair-nearest { border: 1px dashed var(--line); border-radius: 8px; padding: 8px; background: rgba(106,167,255,.05); }
+
+@media (max-width: 1180px) {
+  .repair-grid { grid-template-columns: 1fr; }
+}

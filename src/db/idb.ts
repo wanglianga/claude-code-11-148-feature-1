@@ -1,9 +1,11 @@
 import { safeParse, safeStringify, type StoredRun } from '../core/serialize';
+import type { StoredRepair } from '../core/repair';
 
 const DB_NAME = 'grammar-forest-workbench';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_EXPERIMENTS = 'experiments';
 const STORE_RUNS = 'runs';
+const STORE_REPAIRS = 'repairs';
 
 export interface ExperimentRecord {
   id: string;
@@ -31,6 +33,10 @@ function openDB(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(STORE_RUNS)) {
         const store = db.createObjectStore(STORE_RUNS, { keyPath: 'id' });
+        store.createIndex('experimentId', 'experimentId');
+      }
+      if (!db.objectStoreNames.contains(STORE_REPAIRS)) {
+        const store = db.createObjectStore(STORE_REPAIRS, { keyPath: 'id' });
         store.createIndex('experimentId', 'experimentId');
       }
     };
@@ -117,5 +123,40 @@ export const experimentsDB = {
     );
     if (!row) return null;
     return safeParse(row.payload) as StoredRun;
+  },
+
+  // ---- 文法修复留档（含原错误输入快照、脚本、修复树与核验结果）----
+
+  async listRepairs(): Promise<StoredRepair[]> {
+    const rows = await tx<
+      { id: string; experimentId: string; payload: string }[]
+    >(STORE_REPAIRS, 'readonly', (s) =>
+      s.getAll() as IDBRequest<{ id: string; experimentId: string; payload: string }[]>,
+    );
+    return rows
+      .map((row) => safeParse(row.payload) as StoredRepair)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  },
+
+  async saveRepair(rec: StoredRepair): Promise<void> {
+    const encoded = safeStringify(rec);
+    await tx(STORE_REPAIRS, 'readwrite', (s) =>
+      s.put({ id: rec.id, experimentId: rec.experimentId, payload: encoded }),
+    );
+  },
+
+  async loadRepair(repairId: string): Promise<StoredRepair | null> {
+    const row = await tx<{ id: string; experimentId: string; payload: string } | undefined>(
+      STORE_REPAIRS,
+      'readonly',
+      (s) =>
+        s.get(repairId) as IDBRequest<{ id: string; experimentId: string; payload: string } | undefined>,
+    );
+    if (!row) return null;
+    return safeParse(row.payload) as StoredRepair;
+  },
+
+  async removeRepair(repairId: string): Promise<void> {
+    await tx(STORE_REPAIRS, 'readwrite', (s) => s.delete(repairId));
   },
 };
